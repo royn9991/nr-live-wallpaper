@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NR Live Wallpaper: live video wallpapers for Mac</title>
+<meta name="description" content="Play any video as your Mac wallpaper, behind your icons and windows. Free for the desktop. Pro adds live lock screen videos, 3D effects and more.">
+<meta property="og:title" content="NR Live Wallpaper for Mac">
+<meta property="og:description" content="Play any video as your Mac wallpaper, behind your icons and windows.">
+<meta property="og:image" content="https://royn9991.github.io/nr-live-wallpaper/media/share.jpg">
+<meta property="og:url" content="https://royn9991.github.io/nr-live-wallpaper/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main">
+  <a class="brand" href="index.html"><img src="icon.png" alt=""><span>NR Live Wallpaper</span></a>
+  <a class="wide-only" href="#lock">Lock screen</a>
+  <a class="wide-only" href="#widgets">Widgets</a>
+  <a href="#pro">Pricing</a>
+  <a href="help.html">Help</a>
+</nav>
+<main id="main">
+<div class="hero">
+  <video src="media/cherry.mp4" poster="media/cherry.jpg" muted loop playsinline aria-hidden="true"></video>
+  <div class="hero-in">
+    <div>
+      <h1>Your Mac’s desktop, in motion.</h1>
+      <p>Play any video as your wallpaper, 4K included. It runs behind your icons and windows, and it’s free with no watermark.</p>
+      <div class="actions">
+        <a class="button" data-link="download">Download for Mac</a>
+        <a class="button quiet" href="#pro">See what Pro adds</a>
+      </div>
+      <p class="small">For Macs with Apple silicon, macOS 14 or later.</p>
+    </div>
+    <div class="try">
+      <div class="clock" role="img" aria-label="A flip clock widget showing your current time"></div>
+      <div class="swatches" role="group" aria-label="Try another wallpaper">
+        <button type="button" data-scene="cherry" aria-pressed="true" aria-label="Cherry blossom lake" style="background-image:url(media/cherry.jpg)"></button>
+        <button type="button" data-scene="aurora" aria-pressed="false" aria-label="Aurora" style="background-image:url(media/aurora.jpg)"></button>
+        <button type="button" data-scene="dusk" aria-pressed="false" aria-label="Sunset" style="background-image:url(media/dusk.jpg)"></button>
+        <button type="button" data-scene="violet" aria-pressed="false" aria-label="Violet night" style="background-image:url(media/violet.jpg)"></button>
+        <button type="button" class="pause">Pause</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="desk">
+  <img src="media/desk.jpg" width="1672" height="941" alt="A monitor on a desk at night with an aurora wallpaper and a flip clock">
+  <div class="monitor">
+    <video src="media/aurora.mp4" poster="media/aurora.jpg" muted loop playsinline aria-hidden="true"></video>
+    <div class="clock" aria-hidden="true"></div>
+  </div>
+</div>
+<section class="library">
+  <h2>Fill it with videos you love.</h2>
+  <p class="lead">Drop in a video or a whole folder from your Mac. If you don’t have any yet, the app links to sites with free videos and can make a 4K sample for you.</p>
+</section>
+
+<section id="lock"><div class="wide split">
+  <div class="display"><div class="screen">
+    <video src="media/dusk.mp4" poster="media/dusk.jpg" muted loop playsinline aria-hidden="true"></video>
+    <div class="lock" aria-hidden="true"><div><div class="date"></div><time></time></div><div class="field">Enter Password</div></div>
+  </div></div>
+  <div>
+    <h2>It keeps playing when you lock your Mac.</h2>
+    <p class="lead">Choose the same video or a different one for the lock screen, and it plays until you type your password. Turn it off and your original Apple wallpaper comes back.</p>
+    <p class="lead"><span class="pro">Pro</span> &nbsp;Works for the screen saver too.</p>
+  </div>
+</div></section>
+
+<section id="widgets"><div class="wide split flip">
+  <div>
+    <h2>A clock in your own colors.</h2>
+    <p class="lead">Pick a flip, stacked, analog or simple clock, choose a font and size, and drag it anywhere on the desktop. With Pro, every part can have its own color. Try it:</p>
+    <form class="paint">
+      <fieldset><legend>Part</legend>
+        <label><input type="radio" name="part" value="all"><span>Whole clock</span></label>
+        <label><input type="radio" name="part" value="hours"><span>Hours</span></label>
+        <label><input type="radio" name="part" value="minutes" checked><span>Minutes</span></label>
+        <label><input type="radio" name="part" value="period"><span>AM/PM</span></label>
+      </fieldset>
+      <fieldset><legend>Color</legend>
+        <label class="dot"><input type="radio" name="color" value="#ffffff" aria-label="White"><span style="--c:#ffffff"></span></label>
+        <label class="dot"><input type="radio" name="color" value="#ffb624" aria-label="Gold" checked><span style="--c:#ffb624"></span></label>
+        <label class="dot"><input type="radio" name="color" value="#ff6b5e" aria-label="Coral"><span style="--c:#ff6b5e"></span></label>
+        <label class="dot"><input type="radio" name="color" value="#5ff0b8" aria-label="Mint"><span style="--c:#5ff0b8"></span></label>
+        <label class="dot"><input type="radio" name="color" value="#6fb6ff" aria-label="Blue"><span style="--c:#6fb6ff"></span></label>
+        <label class="dot"><input type="radio" name="color" value="#d79bff" aria-label="Lilac"><span style="--c:#d79bff"></span></label>
+      </fieldset>
+    </form>
+  </div>
+  <div class="stage"><div class="clock" role="img" aria-label="Flip clock in the colors you choose"></div></div>
+</div></section>
+
+<section id="care"><div class="wide">
+  <h2>Made to stay out of your way.</h2>
+  <div class="facts">
+    <div><h3>Rests when you can’t see it</h3><p>By default the video pauses behind full-screen apps, in Low Power Mode, when your Mac runs hot and when the screen locks. You can change each rule.</p></div>
+    <div><h3>Leaves your desktop alone</h3><p>Icons, folders and the Dock stay on top and work as usual. Clicks go straight through the widgets.</p></div>
+    <div><h3>Your videos stay yours</h3><p>They play from your own disk and are never uploaded. Removing one from the library doesn’t delete the original file.</p></div>
+    <div><h3>No account, no tracking</h3><p>The app has no sign-up, ads or analytics. Read exactly what it sends in the <a href="privacy.html">privacy policy</a>.</p></div>
+  </div>
+</div></section>
+
+<section id="pro" class="paper"><div class="wide">
+  <h2>Free for the desktop. Pro for everything else.</h2>
+  <table class="plans">
+    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Live desktop wallpaper, no watermark</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Clock designs, fonts and sizes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Videos in your library</td><td>5</td><td>Unlimited</td></tr>
+      <tr><td>3D mouse depth, color grading, edge glow</td><td>With watermark</td><td>Yes</td></tr>
+      <tr><td>Music, focus timer and battery widgets</td><td>With watermark</td><td>Yes</td></tr>
+      <tr><td>Live lock screen and screen saver</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>A color for each part of the clock</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>A different video on each display</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>Schedules, playlists, day and night videos, app rules</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>Converter that shrinks heavy videos</td><td class="no">No</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  <div class="price">
+    <div><strong>$14.99 a year</strong>
+      <p>One license works on 2 Macs. Tax may be added at checkout. It renews each year until you cancel, and you can ask for a refund within 14 days of buying.</p></div>
+    <a class="button" data-link="checkout">Get Pro</a>
+  </div>
+</div></section>
+
+<section><div class="wide faq">
+  <h2>Before you download</h2>
+  <details><summary>How do I turn on Pro after paying?</summary><p>You get a license key by email. In the app choose Get Pro, then “I have a license key”, paste the key and press Activate Pro. <a href="help.html#key">See the steps</a>.</p></details>
+  <details><summary>Does it work on Intel Macs?</summary><p>No. It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.</p></details>
+  <details><summary>Which videos can I use?</summary><p>MP4, MOV and M4V files you have the right to use. The app also links to sites that offer free videos; check each site’s license.</p></details>
+  <details><summary>What happens if I cancel Pro?</summary><p>Pro keeps working until the end of the year you paid for. After that the app goes back to the free features, and your video files stay where they are.</p></details>
+  <details><summary>Will it use a lot of battery?</summary><p>Playing video always uses some power. The Mac’s video hardware does most of the work, and the app pauses in Low Power Mode and behind full-screen apps. You can also have it pause whenever you’re on battery.</p></details>
+</div></section>
+</main>
+<footer>
+  <a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="terms.html">Terms</a><a data-support></a>
+  <p>Mac and macOS are trademarks of Apple Inc. NR Live Wallpaper is an independent app and is not affiliated with Apple.</p>
+</footer>
+<script src="config.js"></script><script src="site.js"></script>
+</body></html>
