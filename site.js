@@ -121,64 +121,67 @@ function youtube(link) {
 
 const tryit = document.querySelector(".tryit");
 if (tryit) {
-  const desk = document.querySelector(".desk"), monitor = desk.querySelector(".monitor"), video = monitor.querySelector("video");
+  const monitor = document.querySelector(".monitor"), lid = document.querySelector(".lid");
+  const screens = [monitor.querySelector("video"), lid.querySelector("video")], still = lid.querySelector(".still");
   const status = tryit.querySelector(".status"), file = tryit.querySelector("[type=file]");
-  const walls = tryit.querySelectorAll("[data-wall]"), views = tryit.querySelectorAll("[data-show]");
+  const picks = tryit.querySelectorAll("[data-wall], [data-video]");
   let chosen = null;
 
-  const view = (name) => {
-    desk.dataset.view = name;
-    views.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === name)));
-  };
-  const closeYouTube = () => {
+  // YouTube's own pictures for its two samples, loaded once the section is near the screen.
+  new IntersectionObserver((entries, me) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    for (const img of tryit.querySelectorAll("[data-thumb]")) img.src = `https://i.ytimg.com/vi/${img.dataset.thumb}/mqdefault.jpg`;
+    me.disconnect();
+  }, { rootMargin: "300px" }).observe(tryit);
+
+  const mark = (button) => picks.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  const reset = () => {
     monitor.querySelector("iframe")?.remove();
-    desk.classList.remove("youtube");
-  };
-  const reveal = () => desk.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-  const wall = (button) => {
-    closeYouTube();
+    monitor.classList.remove("youtube");
+    still.hidden = true;
+    screens.forEach((v) => (v.hidden = false));
     if (chosen) URL.revokeObjectURL(chosen);
     chosen = null;
     status.textContent = "";
-    walls.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    video.poster = `media/${button.dataset.wall}.jpg`;
-    video.src = `media/${button.dataset.wall}.mp4`;
-    if (!paused) video.play().catch(() => {});
   };
+  const show = (src, poster) => {
+    for (const v of screens) {
+      poster ? (v.poster = poster) : v.removeAttribute("poster");
+      v.src = src;
+      if (!paused && v.dataset.seen) v.play().catch(() => {});
+    }
+  };
+  const reveal = () => document.querySelector(".pair").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
 
-  for (const button of walls) button.addEventListener("click", () => { wall(button); reveal(); });
-  for (const button of views) button.addEventListener("click", () => { closeYouTube(); view(button.dataset.show); reveal(); });
+  const wall = (button) => {
+    reset();
+    mark(button);
+    show(`media/${button.dataset.wall}.mp4`, `media/${button.dataset.wall}.jpg`);
+  };
+  tryit.querySelectorAll("[data-wall]").forEach((b) => b.addEventListener("click", () => { wall(b); reveal(); }));
 
   file.addEventListener("change", () => {
     const picked = file.files[0];
     file.value = "";
     if (!picked) return;
-    closeYouTube();
-    if (chosen) URL.revokeObjectURL(chosen);
+    reset();
+    mark(null);
     chosen = URL.createObjectURL(picked);
-    status.textContent = "Playing your video. Press Lock screen to see it there too.";
-    walls.forEach((b) => b.setAttribute("aria-pressed", "false"));
-    video.removeAttribute("poster");
-    video.src = chosen;
-    if (!paused) video.play().catch(() => {});
+    show(chosen);
+    status.textContent = "Playing your video on the desktop and the lock screen.";
     reveal();
   });
-  video.addEventListener("error", () => {
+  screens[0].addEventListener("error", () => {
     if (!chosen) return;
-    wall(walls[0]);
+    wall(tryit.querySelector("[data-wall]"));
     status.textContent = "Your browser can’t play this file. An MP4 or MOV usually works.";
   });
 
-  // YouTube's own preview pictures load only when someone opens this part.
-  tryit.querySelector(".more").addEventListener("toggle", () => {
-    for (const img of tryit.querySelectorAll("[data-thumb]:not([src])")) img.src = `https://i.ytimg.com/vi/${img.dataset.thumb}/mqdefault.jpg`;
-  });
-
-  const play = (link) => {
+  const play = (link, button) => {
     const found = youtube(link);
     if (!found) { status.textContent = "That doesn’t look like a YouTube video link. Copy it from the Share button and try again."; return; }
-    closeYouTube();
-    view("desktop");
+    reset();
+    mark(button);
     const frame = document.createElement("iframe");
     frame.title = "YouTube video preview";
     frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
@@ -186,10 +189,16 @@ if (tryit) {
     frame.src = `https://www.youtube-nocookie.com/embed/${found.id}?` +
       new URLSearchParams({ autoplay: 1, mute: 1, loop: 1, playlist: found.id, start: found.start, playsinline: 1, rel: 0 });
     monitor.append(frame);
-    desk.classList.add("youtube");
-    status.textContent = "If the video doesn’t start, its owner may not allow it on other sites. Pick a wallpaper to go back.";
+    monitor.classList.add("youtube");
+    // A second YouTube player may not play at the same time, so the lock screen shows the video's picture.
+    screens[1].pause();
+    screens[1].hidden = true;
+    still.src = `https://i.ytimg.com/vi/${found.id}/maxresdefault.jpg`;
+    still.onerror = () => { still.onerror = null; still.src = `https://i.ytimg.com/vi/${found.id}/hqdefault.jpg`; };
+    still.hidden = false;
+    status.textContent = "If the video doesn’t start, its owner may not allow it on other sites. Try another one.";
     reveal();
   };
-  tryit.addEventListener("submit", (event) => { event.preventDefault(); play(tryit.elements.link.value); });
-  for (const button of tryit.querySelectorAll("[data-video]")) button.addEventListener("click", () => play(button.dataset.video));
+  tryit.addEventListener("submit", (event) => { event.preventDefault(); play(tryit.elements.link.value, null); });
+  tryit.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => play(b.dataset.video, b)));
 }
