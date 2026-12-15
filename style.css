@@ -89,6 +89,7 @@ section { padding: clamp(56px, 7.5vw, 104px) var(--gap); }
 .dock hr { width: 1px; height: 2.2cqw; border: 0; background: rgb(255 255 255 / .4); }
 .monitor iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .youtube .mac, .youtube .monitor > video { display: none; }
+.lid > .still.boxed { transform: scale(1.34); }
 .small-print { margin: 26px auto 0; font-size: 1rem; }
 .picks img { aspect-ratio: 16/9; object-fit: cover; background: var(--deep); } .picks small { display: block; color: var(--soft); font-size: .8rem; }
 .lid .lock time { font-size: 15cqw; } .lid .lock .date { font-size: 2.4cqw; } .lid .lock .field { background: rgb(20 26 48 / .55); font-size: 1.5cqw; padding: .7cqw 3cqw; }

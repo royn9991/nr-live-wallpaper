@@ -194,7 +194,9 @@ if (tryit) {
     screens[1].pause();
     screens[1].hidden = true;
     still.src = `https://i.ytimg.com/vi/${found.id}/maxresdefault.jpg`;
-    still.onerror = () => { still.onerror = null; still.src = `https://i.ytimg.com/vi/${found.id}/hqdefault.jpg`; };
+    still.classList.remove("boxed");
+    // The smaller picture YouTube falls back to carries black bars, so zoom past them.
+    still.onerror = () => { still.onerror = null; still.classList.add("boxed"); still.src = `https://i.ytimg.com/vi/${found.id}/hqdefault.jpg`; };
     still.hidden = false;
     status.textContent = "If the video doesn’t start, its owner may not allow it on other sites. Try another one.";
     reveal();
