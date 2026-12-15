@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://royn9991.github.io/nr-live-wallpaper/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=1797330674">
+<link rel="stylesheet" href="style.css?v=1797331253">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,6 +77,7 @@
       <img src="media/desk-screen.jpg" width="1170" height="720" alt="A monitor showing a live wallpaper on a Mac desktop">
       <div class="monitor">
         <video src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline aria-hidden="true"></video>
+        <img class="still" alt="" hidden>
         <div class="mac" aria-hidden="true">
           <div class="menubar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><i></i><img src="icon.png" alt=""><svg viewBox="0 0 28 14"><rect x="1" y="1.500" width="22" height="11" rx="3.500" fill="none" stroke="#fff" stroke-opacity=".6"/><rect x="3" y="3.500" width="15" height="7" rx="1.800" fill="#fff"/><path d="M25 5v4c1.200-.4 1.800-1.100 1.800-2S26.200 5.400 25 5z" fill="#fff" fill-opacity=".6"/></svg><svg viewBox="0 0 20 14"><path d="M10 13 7.300 9.900a4 4 0 0 1 5.400 0zM2 4.800a12 12 0 0 1 16 0M4.700 7.900a8 8 0 0 1 10.600 0" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg><svg viewBox="0 0 16 14"><circle cx="6.500" cy="6" r="4.300" fill="none" stroke="#fff" stroke-width="1.500"/><path d="m10 9.500 3.500 3.500" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></svg><span class="now"></span></div>
           <div class="folders"><div><svg viewBox="0 0 64 52"><use href="#folder"/></svg><span>Projects</span></div><div><svg viewBox="0 0 64 52"><use href="#folder"/></svg><span>Photos</span></div><div><svg viewBox="0 0 64 52"><use href="#folder"/></svg><span>Videos</span></div><div><svg viewBox="0 0 64 52"><use href="#clip"/></svg><span>Trip.mov</span></div></div>
@@ -100,6 +101,12 @@
     </figure>
   </div>
   <form class="tryit">
+    <div class="target"><span>YouTube videos play on</span>
+      <div class="views" role="group" aria-label="YouTube videos play on">
+        <button type="button" data-target="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-target="lock" aria-pressed="false">Lock screen</button>
+      </div>
+    </div>
     <ul class="picks">
       <li><button type="button" data-wall="hero" aria-pressed="true"><img src="media/hero.jpg" width="480" height="270" alt="" loading="lazy"><span>Night hero</span></button></li>
       <li><button type="button" data-wall="race" aria-pressed="false"><img src="media/race.jpg" width="480" height="270" alt="" loading="lazy"><span>Race car</span></button></li>
@@ -119,7 +126,7 @@
       <button class="button quiet" type="submit">Play it</button>
     </div>
     <p class="status" role="status"></p>
-    <p class="note">Your own video plays only in this browser window and is not uploaded. YouTube videos play in YouTube’s own player, which doesn’t allow anything on top of it, so they fill the screen without the folders and Dock. They belong to their owners, who are not connected with this app, and the app itself plays video files from your Mac, not YouTube links. <a href="https://www.youtube.com/results?search_query=4k+live+wallpaper" target="_blank" rel="noopener">Find more on YouTube</a>.</p>
+    <p class="note">Your own video plays only in this browser window and is not uploaded. YouTube videos play in YouTube’s own player on the screen you choose above, and the other screen shows their picture. They belong to their owners, who are not connected with this app, and the app itself plays video files from your Mac, not YouTube links. <a href="https://www.youtube.com/results?search_query=4k+live+wallpaper" target="_blank" rel="noopener">Find more on YouTube</a>.</p>
   </form>
   <p class="lead small-print">The lock screen video is part of <span class="pro">Pro</span>. It works for the screen saver too, and turning it off brings your original Apple wallpaper back.</p>
 </section>
@@ -196,5 +203,5 @@
   <a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="terms.html">Terms</a><a data-support></a>
   <p>Mac and macOS are trademarks of Apple Inc. NR Live Wallpaper is an independent app and is not affiliated with Apple.</p>
 </footer>
-<script src="config.js?v=1797330674"></script><script src="site.js?v=1797330674"></script>
+<script src="config.js?v=1797331253"></script><script src="site.js?v=1797331253"></script>
 </body></html>

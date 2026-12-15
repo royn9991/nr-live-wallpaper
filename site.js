@@ -121,13 +121,13 @@ function youtube(link) {
 
 const tryit = document.querySelector(".tryit");
 if (tryit) {
-  const monitor = document.querySelector(".monitor"), lid = document.querySelector(".lid");
-  const screens = [monitor.querySelector("video"), lid.querySelector("video")], still = lid.querySelector(".still");
+  const screens = { desktop: document.querySelector(".monitor"), lock: document.querySelector(".lid") };
+  const videos = Object.values(screens).map((s) => s.querySelector(":scope > video"));
   const status = tryit.querySelector(".status"), file = tryit.querySelector("[type=file]");
-  const picks = tryit.querySelectorAll("[data-wall], [data-video]");
-  let chosen = null;
+  const picks = tryit.querySelectorAll("[data-wall], [data-video]"), targets = tryit.querySelectorAll("[data-target]");
+  let chosen = null, target = "desktop", current = null;
 
-  // YouTube's own pictures for its two samples, loaded once the section is near the screen.
+  // YouTube's own pictures for its samples, loaded once the section is near the screen.
   new IntersectionObserver((entries, me) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     for (const img of tryit.querySelectorAll("[data-thumb]")) img.src = `https://i.ytimg.com/vi/${img.dataset.thumb}/mqdefault.jpg`;
@@ -136,16 +136,18 @@ if (tryit) {
 
   const mark = (button) => picks.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
   const reset = () => {
-    monitor.querySelector("iframe")?.remove();
-    monitor.classList.remove("youtube");
-    still.hidden = true;
-    screens.forEach((v) => (v.hidden = false));
+    for (const screen of Object.values(screens)) {
+      screen.querySelector("iframe")?.remove();
+      screen.querySelector(".still").hidden = true;
+      screen.querySelector(":scope > video").hidden = false;
+    }
     if (chosen) URL.revokeObjectURL(chosen);
     chosen = null;
+    current = null;
     status.textContent = "";
   };
   const show = (src, poster) => {
-    for (const v of screens) {
+    for (const v of videos) {
       poster ? (v.poster = poster) : v.removeAttribute("poster");
       v.src = src;
       if (!paused && v.dataset.seen) v.play().catch(() => {});
@@ -171,36 +173,49 @@ if (tryit) {
     status.textContent = "Playing your video on the desktop and the lock screen.";
     reveal();
   });
-  screens[0].addEventListener("error", () => {
+  videos[0].addEventListener("error", () => {
     if (!chosen) return;
     wall(tryit.querySelector("[data-wall]"));
     status.textContent = "Your browser can’t play this file. An MP4 or MOV usually works.";
   });
 
+  const picture = (img, id) => {
+    img.classList.remove("boxed");
+    // The smaller picture YouTube falls back to carries black bars, so zoom past them.
+    img.onerror = () => { img.onerror = null; img.classList.add("boxed"); img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    img.hidden = false;
+  };
+  // One YouTube player at a time: it plays on the chosen screen, the other shows its picture.
   const play = (link, button) => {
     const found = youtube(link);
     if (!found) { status.textContent = "That doesn’t look like a YouTube video link. Copy it from the Share button and try again."; return; }
     reset();
     mark(button);
-    const frame = document.createElement("iframe");
-    frame.title = "YouTube video preview";
-    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = `https://www.youtube-nocookie.com/embed/${found.id}?` +
-      new URLSearchParams({ autoplay: 1, mute: 1, loop: 1, playlist: found.id, start: found.start, playsinline: 1, rel: 0 });
-    monitor.append(frame);
-    monitor.classList.add("youtube");
-    // A second YouTube player may not play at the same time, so the lock screen shows the video's picture.
-    screens[1].pause();
-    screens[1].hidden = true;
-    still.src = `https://i.ytimg.com/vi/${found.id}/maxresdefault.jpg`;
-    still.classList.remove("boxed");
-    // The smaller picture YouTube falls back to carries black bars, so zoom past them.
-    still.onerror = () => { still.onerror = null; still.classList.add("boxed"); still.src = `https://i.ytimg.com/vi/${found.id}/hqdefault.jpg`; };
-    still.hidden = false;
+    current = { link, button };
+    for (const [name, screen] of Object.entries(screens)) {
+      const video = screen.querySelector(":scope > video");
+      video.pause();
+      video.hidden = true;
+      if (name !== target) { picture(screen.querySelector(".still"), found.id); continue; }
+      const frame = document.createElement("iframe");
+      frame.title = "YouTube video preview";
+      frame.tabIndex = -1;
+      frame.allow = "autoplay; encrypted-media";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = `https://www.youtube-nocookie.com/embed/${found.id}?` +
+        new URLSearchParams({ autoplay: 1, mute: 1, loop: 1, playlist: found.id, start: found.start, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, disablekb: 1 });
+      screen.querySelector(".mac, .lock").before(frame);
+    }
     status.textContent = "If the video doesn’t start, its owner may not allow it on other sites. Try another one.";
     reveal();
   };
   tryit.addEventListener("submit", (event) => { event.preventDefault(); play(tryit.elements.link.value, null); });
   tryit.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => play(b.dataset.video, b)));
+
+  for (const button of targets) button.addEventListener("click", () => {
+    target = button.dataset.target;
+    targets.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    if (current) play(current.link, current.button);
+  });
 }
