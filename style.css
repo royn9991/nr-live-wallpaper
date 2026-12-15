@@ -215,6 +215,12 @@ footer a:hover { color: var(--text); }
 .doc ul, .doc ol { padding-left: 1.3em; }
 .doc a { color: var(--gold); }
 .doc .updated { color: var(--soft); }
+.steps { display: grid; gap: 14px; margin-top: 18px; }
+.steps > div { display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; padding: 18px; border-radius: 16px; background: var(--deep); border: 1px solid var(--line); }
+.steps b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(var(--gold), var(--ember)); color: #241000; font-family: var(--round); }
+.doc .steps p { margin: 6px 0 0; }
+.mock { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #1e2230; border: 1px solid #333a4f; font-size: .92rem; color: #dfe5f2; }
+.mock i { font-style: normal; padding: 5px 14px; border-radius: 7px; background: #3a4154; border: 1px solid #50586d; }
 .doc kbd { font: 600 .9em var(--body); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; background: var(--deep); }
 
 @media (max-width: 860px) {
