@@ -68,12 +68,13 @@ section { padding: clamp(56px, 7.5vw, 104px) var(--gap); }
 .library { text-align: center; }
 /* Two screens side by side. Their screen areas are measured in each photo's own pixels. */
 .pair { display: grid; grid-template-columns: 1.16fr 1fr; gap: clamp(14px, 2.4vw, 32px); align-items: end; margin: 40px auto 0; max-width: 1300px; }
-.pair figure { position: relative; margin: 0; }
-.pair figure > img { width: 100%; height: auto; border-radius: 18px; }
+.pair figure { margin: 0; }
+.pair .frame { position: relative; }
+.pair .frame > img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .pair figcaption { margin-top: 10px; font-weight: 650; color: var(--soft); }
 .monitor, .lid { position: absolute; overflow: hidden; container-type: inline-size; background: #000; color: #fff; }
-.monitor { left: 6.15%; top: 7.22%; width: 87.95%; height: 72.9%; }
-.lid { left: 5.41%; top: 6.03%; width: 89.5%; height: 78.5%; clip-path: polygon(.4% 0, 99.5% 0, 100% 100%, 0 100%); }
+.monitor { left: 6.154%; top: 7.222%; width: 88.034%; height: 73.056%; }
+.lid { left: 5.413%; top: 6.027%; width: 89.541%; height: 78.493%; clip-path: polygon(.4% 0, 99.5% 0, 100% 100%, 0 100%); }
 .monitor > video, .lid > video, .lid > .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mac, .monitor .lock, .lid .lock { position: absolute; inset: 0; }
 /* Sizes follow a real Mac: 64 pt desktop icons, a 45 pt Dock and 13 pt menus on a 2048 pt wide screen, nudged up to stay readable. */
